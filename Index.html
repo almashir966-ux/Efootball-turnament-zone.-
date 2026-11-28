@@ -105,4 +105,7 @@ const a=t.teams.map(x=>x.pid);for(let i=a.length-1;i>0;i--){const j=Math.random(
 t.m=[];t.ko={};if(t.type=="k"){t.slots=a;t.teams=a.map(p=>({pid:p}))}else{t.teams=a.map((p,i)=>({pid:p,g:L[i>>2]}));for(let g=0;g<G(t);g++){const q=grp(t,L[g]);for(let i=0;i<q.length;i++)for(let j=i+1;j<q.length;j++)t.m.push({g:L[g],a:q[i].pid,b:q[j].pid,as:null,bs:null})}}
 t.drawn=true;await sv();draw();toast("ড্র সম্পন্ন 🎲")}
 function sc(id,i,k,v){T(id).m[i][k]=v===""?null:+v;sv()}
-function wn(id,r,i,k){const t=T(id);t.ko["r"+r+"_"+i]=k;const n=rounds(t).length;for(let q=r+1;q<n;q++)delete t.ko["r"+q+"_"+(i>>(q-r))];sv();dr
+function wn(id,r,i,k){const t=T(id);t.ko["r"+r+"_"+i]=k;const n=rounds(t).length;for(let q=r+1;q<n;q++)delete t.ko["r"+q+"_"+(i>>(q-r))];sv();draw()}
+function draw(){$("v").innerHTML=({home,t:tview,reg,mem,card,adm})[pg]();if(pg=="card")mk()}
+menu();draw();pull().then(()=>draw());setInterval(poll,15000);
+</script></body></html>
