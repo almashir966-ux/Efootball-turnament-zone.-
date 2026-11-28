@@ -31,15 +31,16 @@ canvas{width:100%;border-radius:16px;margin-top:8px}
 <header><button id="burger" onclick="tm()">☰</button><div class="logo"><b>E</b> TOURNAMENT <small>ZONE</small></div></header>
 <div id="menu"></div><main id="v"></main><div id="toast"></div>
 <script>
+const FB="https://efootball-zone-1da5c-default-rtdb.firebaseio.com",ADMIN_PASS="admin123";
 const $=s=>document.getElementById(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const L="ABCDEFGH";let S={tn:[],pl:[]},pg="home",cur=null,gt="A",db=null,isAdm=false,me=null,photo=null,tpl=0;
+const L="ABCDEFGH";let S={tn:[],pl:[]},pg="home",cur=null,gt="A",isAdm=localStorage.getItem("etzadm")=="1",me=null,photo=null,tpl=0,last="";
 try{me=JSON.parse(localStorage.getItem("etzme")||"null")}catch(e){}
-try{const l=JSON.parse(localStorage.getItem("etz2")||"null");if(l)S=l}catch(e){}
-let tmr;function sv(){try{localStorage.setItem("etz2",JSON.stringify(S))}catch(e){}if(db)db.doc("app/state").set({json:JSON.stringify(S)}).catch(()=>toast("সেভ হয়নি"))}
-(async()=>{try{const u=await claude.use("user");isAdm=u?await u.isOwner():true;db=await claude.use("db");
-if(db)db.doc("app/state").onSnapshot(s=>{if(s.exists){try{S=JSON.parse(s.data().json)}catch(e){}}draw()},()=>{});else isAdm=true}catch(e){isAdm=true}menu();draw()})();
+async function pull(){try{const r=await fetch(FB+"/state.json"),d=await r.json();if(d&&d.json&&d.json!==last){last=d.json;const x=JSON.parse(d.json);x.tn=x.tn||[];x.pl=x.pl||[];S=x;return true}}catch(e){}return false}
+async function sv(){last=JSON.stringify(S);try{await fetch(FB+"/state.json",{method:"PUT",body:JSON.stringify({json:last})})}catch(e){toast("সেভ হয়নি")}}
+async function poll(){if(document.hidden)return;const a=document.activeElement;if(a&&(a.tagName=="INPUT"||a.tagName=="SELECT"))return;if(await pull())draw()}
+function alogin(){if($("apw").value==ADMIN_PASS){isAdm=true;localStorage.setItem("etzadm","1");draw()}else toast("ভুল পাসওয়ার্ড")}
 function toast(x){const t=$("toast");t.textContent=x;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
-function menu(){$("menu").innerHTML=[["🏠 হোম","home"],["🎮 প্লেয়ার প্যানেল","reg"],["👥 প্লেয়ার তালিকা","mem"],["📷 ফটোকার্ড বানান","card"],...(isAdm?[["🛡️ এডমিন","adm"]]:[])].map(a=>`<button onclick="go('${a[1]}')">${a[0]}</button>`).join("")+`<button onclick="th()">🌓 ডার্ক / লাইট মোড</button>`}
+function menu(){$("menu").innerHTML=[["🏠 হোম","home"],["🎮 প্লেয়ার প্যানেল","reg"],["👥 প্লেয়ার তালিকা","mem"],["📷 ফটোকার্ড বানান","card"],["🛡️ এডমিন","adm"]].map(a=>`<button onclick="go('${a[1]}')">${a[0]}</button>`).join("")+`<button onclick="th()">🌓 ডার্ক / লাইট মোড</button>`}
 function tm(){const m=$("menu");m.style.display=m.style.display=="block"?"none":"block"}
 function go(p,c){pg=p;if(c!=null)cur=c;$("menu").style.display="none";draw();scrollTo(0,0)}
 function th(){const r=document.documentElement,d=getComputedStyle(r).getPropertyValue("--bg").trim()=="#07140a";r.dataset.theme=d?"light":"dark";$("menu").style.display="none"}
@@ -68,13 +69,13 @@ if(t.type=="g"){if(gt>=L[G(t)])gt="A";h+=`<div class="tabs">${[...L].slice(0,G(t
 st(t,gt).map((x,i)=>`<tr class="${i<2?'q':''}"><td>${i+1}</td><td>${esc(pn(x.id))}</td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td>${x.gd}</td><td><b>${x.pt}</b></td></tr>`).join("")+`</table></div>`+
 `<div class="card"><h3>ম্যাচ</h3>`+t.m.filter(m=>m.g==gt).map(m=>`<div class="row"><span>${esc(pn(m.a))}</span><b>${m.as==null?"vs":m.as+" - "+m.bs}</b><span>${esc(pn(m.b))}</span></div>`).join("")+`</div><p class="mu">গ্রুপ শেষ হলে সেরা ২ দল অটো নকআউটে যাবে।</p>`}
 return h+`<h2>🏆 চার্ট</h2>`+bracket(t)}
-function join(id){const t=T(id);if(!me)return go("reg"),toast("আগে লগইন/সাইনআপ করুন");if(t.drawn)return toast("ড্র হয়ে গেছে");if(t.teams.some(x=>x.pid==me.id))return toast("আপনি আগেই আছেন");if(t.teams.length>=t.size)return toast("স্লট পূর্ণ");t.teams.push({pid:me.id});sv();toast("অংশগ্রহণ নিশ্চিত ✅");draw()}
+async function join(id){await pull();const t=T(id);if(!me)return go("reg"),toast("আগে লগইন/সাইনআপ করুন");if(t.drawn)return toast("ড্র হয়ে গেছে");if(t.teams.some(x=>x.pid==me.id))return toast("আপনি আগেই আছেন");if(t.teams.length>=t.size)return toast("স্লট পূর্ণ");t.teams.push({pid:me.id});await sv();toast("অংশগ্রহণ নিশ্চিত ✅");draw()}
 function reg(){if(me){const mine=S.tn.filter(t=>t.teams.some(x=>x.pid==me.id));return `<div class="card"><h3>🎮 ${esc(me.name)}</h3><p class="mu">গেম আইডি: ${esc(me.ign)}</p><button class="bt r" onclick="me=null;localStorage.removeItem('etzme');draw()">লগআউট</button></div><h2>আমার টুর্নামেন্ট</h2>`+(mine.map(t=>{const g=(t.teams.find(x=>x.pid==me.id)||{}).g;return `<div class="card"><b>${esc(t.name)}</b> ${g?`<span class="pill">গ্রুপ ${g}</span>`:""}<button class="bt s" onclick="go('t',${t.id})">দেখুন</button>${t.m.filter(m=>m.a==me.id||m.b==me.id).map(m=>`<div class="row"><span>${esc(pn(m.a))}</span><b>${m.as==null?"vs":m.as+"-"+m.bs}</b><span>${esc(pn(m.b))}</span></div>`).join("")}</div>`}).join("")||`<p class="mu">কোনো টুর্নামেন্টে যোগ দেননি। হোম থেকে "অংশগ্রহণ করুন" চাপুন।</p>`)}
 return `<div class="card"><h3>লগইন</h3><input id="lp" type="tel" placeholder="ফোন নম্বর"><input id="ln" type="password" placeholder="পিন"><button class="bt" onclick="login()">লগইন</button></div>
 <div class="card"><h3>নতুন প্লেয়ার সাইনআপ</h3><input id="rn" placeholder="নাম"><input id="ri" placeholder="eFootball গেম আইডি"><input id="rp" type="tel" placeholder="ফোন নম্বর"><input id="rk" type="password" placeholder="৪ সংখ্যার পিন"><button class="bt" onclick="signup()">সাইনআপ</button></div>`}
 function setme(p){me={id:p.id,name:p.name,ign:p.ign};localStorage.setItem("etzme",JSON.stringify(me))}
-function signup(){const n=$("rn").value.trim(),i=$("ri").value.trim(),p=$("rp").value.trim(),k=$("rk").value.trim();if(!n||!i||!p||k.length<4)return toast("সব ঘর পূরণ করুন (পিন ৪+)");if(S.pl.some(x=>x.phone==p))return toast("এই নম্বর আগেই আছে");const o={id:Date.now(),name:n,ign:i,phone:p,pin:k};S.pl.push(o);setme(o);sv();toast("স্বাগতম ✅");draw()}
-function login(){const o=S.pl.find(x=>x.phone==$("lp").value.trim()&&x.pin==$("ln").value.trim());if(!o)return toast("ভুল নম্বর/পিন");setme(o);draw()}
+async function signup(){const n=$("rn").value.trim(),i=$("ri").value.trim(),p=$("rp").value.trim(),k=$("rk").value.trim();if(!n||!i||!p||k.length<4)return toast("সব ঘর পূরণ করুন (পিন ৪+)");await pull();if(S.pl.some(x=>x.phone==p))return toast("এই নম্বর আগেই আছে");const o={id:Date.now(),name:n,ign:i,phone:p,pin:k};S.pl.push(o);setme(o);await sv();toast("স্বাগতম ✅");draw()}
+async function login(){await pull();const o=S.pl.find(x=>x.phone==$("lp").value.trim()&&x.pin==$("ln").value.trim());if(!o)return toast("ভুল নম্বর/পিন");setme(o);draw()}
 function mem(){return `<h2>👥 প্লেয়ার (${S.pl.length})</h2>`+(S.pl.map((p,i)=>`<div class="card" style="padding:12px"><b>${i+1}. ${esc(p.name)}</b><div class="mu">ID: ${esc(p.ign)}${isAdm?" · 📞 "+esc(p.phone):""}</div></div>`).join("")||`<p class="mu">কেউ নেই</p>`)}
 const TP=[["ক্লাসিক গ্রিন","#07140a","#1d5a14","#9cff2e","#fff"],["নিয়ন ব্লু","#050b2e","#1a3bd1","#00e5ff","#fff"],["গোল্ড","#1a1200","#6b4e00","#ffd23f","#fff"],["রেড ফায়ার","#1a0000","#a30d0d","#ff6a3d","#fff"]];
 function card(){return `<div class="card"><h3>📷 ফটোকার্ড বানান</h3><div class="tabs">${TP.map((x,i)=>`<button class="${i==tpl?'on':''}" onclick="tpl=${i};draw()">${x[0]}</button>`).join("")}</div>
@@ -88,7 +89,7 @@ x.strokeStyle=p[3];x.lineWidth=6;x.beginPath();x.arc(300,235,120,0,7);x.stroke()
 x.fillStyle=p[4];x.font="bold 46px sans-serif";x.fillText(($("cn").value||"Player").slice(0,18),300,420);x.fillStyle=p[3];x.font="bold 26px sans-serif";x.fillText(($("cr").value||"").toUpperCase(),300,462);
 x.fillStyle=p[4];x.font="22px sans-serif";x.fillText("ID: "+($("ci").value||"-"),300,510);x.fillText($("ct").value||"",300,550);
 const d=$("dl");d.href=c.toDataURL("image/png");d.style.display="block"}
-function adm(){if(!isAdm)return `<div class="card"><p class="mu">শুধু এডমিন (মালিক) এটি দেখতে পারেন।</p></div>`;
+function adm(){if(!isAdm)return `<div class="card"><h3>🛡️ এডমিন লগইন</h3><input id="apw" type="password" placeholder="পাসওয়ার্ড"><button class="bt" onclick="alogin()">লগইন</button></div>`;
 let h=`<div class="card"><h3>➕ নতুন টুর্নামেন্ট তৈরি</h3><input id="tnn" placeholder="টুর্নামেন্টের নাম"><select id="tt"><option value="g">গ্রুপ + নকআউট</option><option value="k">সরাসরি নকআউট</option></select><select id="ts"><option>8</option><option>16</option><option selected>32</option></select><input id="tf" type="number" placeholder="এন্ট্রি ফি (টাকা)" value="20"><button class="bt" onclick="mkT()">তৈরি করুন</button></div>`;
 S.tn.forEach(t=>{const R=rounds(t);h+=`<div class="card"><h3>${esc(t.name)} <span class="pill">${t.type=="g"?"গ্রুপ":"নকআউট"} · ${t.size}</span></h3><div class="mu">প্লেয়ার ${t.teams.length}/${t.size}</div>
 <select id="ap${t.id}"><option value="">+ প্লেয়ার যোগ করুন</option>${S.pl.filter(p=>!t.teams.some(x=>x.pid==p.id)).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select><button class="bt s" onclick="addP(${t.id})">যোগ</button>
@@ -96,15 +97,12 @@ S.tn.forEach(t=>{const R=rounds(t);h+=`<div class="card"><h3>${esc(t.name)} <spa
 t.teams.forEach(x=>h+=`<div class="row"><span>${esc(pn(x.pid))} ${x.g?`<span class="pill">${x.g}</span>`:""}</span><button class="bt s r" onclick="rmP(${t.id},${x.pid})">✕</button></div>`);
 if(t.drawn&&t.type=="g")h+=`<h3>রেজাল্ট</h3>`+t.m.map((m,i)=>`<div class="row"><span>${m.g}: ${esc(pn(m.a))}</span><input type="number" min=0 value="${m.as??''}" onchange="sc(${t.id},${i},'as',this.value)"><input type="number" min=0 value="${m.bs??''}" onchange="sc(${t.id},${i},'bs',this.value)"><span>${esc(pn(m.b))}</span></div>`).join("");
 if(t.drawn){h+=`<h3>নকআউট বিজয়ী</h3>`;R.forEach((c,r)=>{for(let i=0;i<c;i++){const a=slot(t,r,i,0),b=slot(t,r,i,1);if(a&&b)h+=`<div class="row"><span>R${r+1}-${i+1}</span><span><button class="bt s" onclick="wn(${t.id},${r},${i},0)">${esc(pn(a))}</button><button class="bt s" onclick="wn(${t.id},${r},${i},1)">${esc(pn(b))}</button></span></div>`}})}h+=`</div>`});return h}
-function mkT(){const n=$("tnn").value.trim();if(!n)return toast("নাম দিন");S.tn.push({id:Date.now(),name:n,type:$("tt").value,size:+$("ts").value,fee:$("tf").value,teams:[],m:[],ko:{},drawn:false});sv();draw();toast("টুর্নামেন্ট তৈরি ✅")}
-function addP(id){const v=$("ap"+id).value;if(!v)return;const t=T(id);if(t.teams.length>=t.size)return toast("স্লট পূর্ণ");t.teams.push({pid:+v});sv();draw()}
+async function mkT(){const n=$("tnn").value.trim();if(!n)return toast("নাম দিন");await pull();S.tn.push({id:Date.now(),name:n,type:$("tt").value,size:+$("ts").value,fee:$("tf").value,teams:[],m:[],ko:{},drawn:false});await sv();draw();toast("টুর্নামেন্ট তৈরি ✅")}
+async function addP(id){const v=$("ap"+id).value;if(!v)return;await pull();const t=T(id);if(t.teams.length>=t.size)return toast("স্লট পূর্ণ");t.teams.push({pid:+v});await sv();draw()}
 function rmP(id,p){const t=T(id);t.teams=t.teams.filter(x=>x.pid!=p);t.drawn=false;t.m=[];t.ko={};sv();draw()}
-function draw_(id){const t=T(id);if(t.teams.length<t.size)return toast("আগে সব স্লট পূর্ণ করুন ("+t.teams.length+"/"+t.size+")");
+async function draw_(id){await pull();const t=T(id);if(t.teams.length<t.size)return toast("আগে সব স্লট পূর্ণ করুন ("+t.teams.length+"/"+t.size+")");
 const a=t.teams.map(x=>x.pid);for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}
 t.m=[];t.ko={};if(t.type=="k"){t.slots=a;t.teams=a.map(p=>({pid:p}))}else{t.teams=a.map((p,i)=>({pid:p,g:L[i>>2]}));for(let g=0;g<G(t);g++){const q=grp(t,L[g]);for(let i=0;i<q.length;i++)for(let j=i+1;j<q.length;j++)t.m.push({g:L[g],a:q[i].pid,b:q[j].pid,as:null,bs:null})}}
-t.drawn=true;sv();draw();toast("ড্র সম্পন্ন 🎲")}
+t.drawn=true;await sv();draw();toast("ড্র সম্পন্ন 🎲")}
 function sc(id,i,k,v){T(id).m[i][k]=v===""?null:+v;sv()}
-function wn(id,r,i,k){const t=T(id);t.ko["r"+r+"_"+i]=k;const n=rounds(t).length;for(let q=r+1;q<n;q++)delete t.ko["r"+q+"_"+(i>>(q-r))];sv();draw()}
-function draw(){$("v").innerHTML=({home,t:tview,reg,mem,card,adm})[pg]();if(pg=="card")mk()}
-draw();menu();
-</script></body></html>
+function wn(id,r,i,k){const t=T(id);t.ko["r"+r+"_"+i]=k;const n=rounds(t).length;for(let q=r+1;q<n;q++)delete t.ko["r"+q+"_"+(i>>(q-r))];sv();dr
