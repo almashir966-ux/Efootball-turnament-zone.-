@@ -127,15 +127,19 @@
    "g": "A",
    "a": "mmx0ykluscdh",
    "b": "mmx0ykewswcj",
-   "sa": null,
-   "sb": null
+   "sa": 1,
+   "sb": 2,
+   "d": "2026-11-29",
+   "t": "04:10"
   },
   {
    "g": "B",
    "a": "mmx0yl83lbgn",
    "b": "mmx0ykusl93z",
-   "sa": null,
-   "sb": null
+   "sa": 2,
+   "sb": 3,
+   "d": "2026-11-29",
+   "t": "04:10"
   },
   {
    "g": "C",
