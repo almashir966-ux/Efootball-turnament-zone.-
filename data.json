@@ -48,13 +48,6 @@
  },
  "members": [
   {
-   "id": "mmx0ykusl93z",
-   "n": "Jejd",
-   "gid": "Jsns",
-   "ph": "",
-   "sel": true
-  },
-  {
    "id": "mmx0yl15ipc3",
    "n": "Hshs",
    "gid": "Vzbbz",
@@ -93,8 +86,7 @@
  "groups": {
   "A": [],
   "B": [
-   "mmx0yl83lbgn",
-   "mmx0ykusl93z"
+   "mmx0yl83lbgn"
   ],
   "C": [
    "mmx0ylewzmww",
@@ -106,15 +98,6 @@
   ]
  },
  "m": [
-  {
-   "g": "B",
-   "a": "mmx0yl83lbgn",
-   "b": "mmx0ykusl93z",
-   "sa": 2,
-   "sb": 3,
-   "d": "2026-11-29",
-   "t": "04:10"
-  },
   {
    "g": "C",
    "a": "mmx0ylewzmww",
