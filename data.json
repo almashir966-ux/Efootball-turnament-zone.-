@@ -46,73 +46,14 @@
    "ng": ""
   }
  },
- "members": [
-  {
-   "id": "mmx0yl15ipc3",
-   "n": "Hshs",
-   "gid": "Vzbbz",
-   "ph": "",
-   "sel": true
-  },
-  {
-   "id": "mmx0yl83lbgn",
-   "n": "Sjsnd",
-   "gid": "Fzvvz",
-   "ph": "",
-   "sel": true
-  },
-  {
-   "id": "mmx0ylewzmww",
-   "n": "Shsh",
-   "gid": "Vzbx",
-   "ph": "",
-   "sel": true
-  },
-  {
-   "id": "mmx0ylm77qz6",
-   "n": "Shns",
-   "gid": "Bsbs",
-   "ph": "",
-   "sel": true
-  },
-  {
-   "id": "mmx0ylt4zmc9",
-   "n": "Shsb",
-   "gid": "Zbbz",
-   "ph": "",
-   "sel": true
-  }
- ],
+ "members": [],
  "groups": {
   "A": [],
-  "B": [
-   "mmx0yl83lbgn"
-  ],
-  "C": [
-   "mmx0ylewzmww",
-   "mmx0ylm77qz6"
-  ],
-  "D": [
-   "mmx0yl15ipc3",
-   "mmx0ylt4zmc9"
-  ]
+  "B": [],
+  "C": [],
+  "D": []
  },
- "m": [
-  {
-   "g": "C",
-   "a": "mmx0ylewzmww",
-   "b": "mmx0ylm77qz6",
-   "sa": null,
-   "sb": null
-  },
-  {
-   "g": "D",
-   "a": "mmx0yl15ipc3",
-   "b": "mmx0ylt4zmc9",
-   "sa": null,
-   "sb": null
-  }
- ],
+ "m": [],
  "ko": {},
  "auth": {
   "users": [
