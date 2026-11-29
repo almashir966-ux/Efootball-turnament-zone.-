@@ -283,29 +283,70 @@ function circ(x,im,ch,cx,cy,r,C){x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.fil
  if(im){x.clip();const s=Math.max(2*r/im.width,2*r/im.height);x.drawImage(im,cx-im.width*s/2,cy-im.height*s/2,im.width*s,im.height*s)}else{x.fillStyle=C;x.font='800 '+r+'px "Hind Siliguri"';x.textAlign='center';x.fillText(ch,cx,cy+r*.35)}
  x.restore();x.beginPath();x.arc(cx,cy,r,0,7);x.strokeStyle=C;x.lineWidth=3;x.stroke()}
 let ctk=0;
-async function drawCard(){const tk=++ctk,cv=$('#cv');if(!cv)return;const x=cv.getContext('2d'),W=720,H=900,C=cardC,F='"Hind Siliguri",sans-serif',g=$('#cg').value,T=$('#ct').value,st=stand(g),m=S.m[+$('#cm').value];
- const ids=T==='t'?Array.from({length:S.cfg.per},(_,i)=>st[i]&&st[i].id):[m&&m.a,m&&m.b];
- const ims=await Promise.all(ids.map(id=>ldI(id?mm(id).ph:null)));if(tk!==ctk)return;
- x.fillStyle='#08110c';x.fillRect(0,0,W,H);x.strokeStyle=C+'22';x.lineWidth=14;for(let i=-H;i<W;i+=44){x.beginPath();x.moveTo(i,0);x.lineTo(i+H,H);x.stroke()}
- x.strokeStyle=C;x.lineWidth=4;x.strokeRect(30,30,W-60,H-60);x.textAlign='center';x.fillStyle='#fff';
- x.font='800 40px '+F;x.fillText('EFOOTBALL',W/2,110);x.fillStyle=C;x.font='700 22px '+F;x.fillText('TOURNAMENT ZONE  ·  '+S.cfg.title.toUpperCase(),W/2,150);
- if(T==='t'){x.fillStyle='#fff';x.font='700 26px '+F;x.fillText('GROUP '+g,W/2,225);x.fillStyle=C;x.font='800 100px '+F;x.fillText(g,W/2,330);
-  x.textAlign='left';x.font='700 22px '+F;x.fillStyle=C;x.fillText('TEAM',190,420);x.textAlign='center';['P','W','D','L','PTS'].forEach((t,i)=>x.fillText(t,420+i*55,420));
-  for(let i=0;i<S.cfg.per;i++){const t=st[i],y=490+i*76,n=t?nm(t.id):null;x.fillStyle='#ffffff10';x.fillRect(60,y-40,600,66);
-   x.fillStyle='#fff';x.font='700 26px '+F;x.textAlign='left';x.fillText(i+1,78,y);circ(x,ims[i],ini(n||g),145,y-8,26,C);x.fillStyle='#fff';x.font='700 26px '+F;x.textAlign='left';x.fillText(n||g+(i+1),188,y);
-   if(t){x.textAlign='center';[t.p,t.w,t.d,t.l].forEach((v,k)=>x.fillText(v,420+k*55,y));x.fillStyle=C;x.fillText(t.pts,640,y)}}
-  x.textAlign='center';x.fillStyle='#fff9';x.font='600 20px '+F;x.fillText('TOP 2 QUALIFY FOR THE KNOCKOUT STAGE',W/2,H-90)}
- else if(m){const fin=m.sa!=null;x.fillStyle='#fff';x.font='800 64px '+F;x.fillText(fin?'FULL TIME':'MATCH UPDATE',W/2,250);x.fillStyle=C;x.font='700 26px '+F;x.fillText('GROUP '+m.g,W/2,305);
-  circ(x,ims[0],ini(nm(m.a)),170,470,100,C);circ(x,ims[1],ini(nm(m.b)),550,470,100,C);
-  x.fillStyle='#fff';x.font='800 '+(fin?80:60)+'px '+F;x.fillText(fin?m.sa+' - '+m.sb:'VS',W/2,495);x.font='700 32px '+F;x.fillStyle=C;x.fillText(nm(m.a),170,640);x.fillText(nm(m.b),550,640);
-  const dv=$('#cd').value,tv=$('#ctm').value,iv=$('#ci').value.trim()||'-',ds=dv?new Date(dv+'T00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase():'TBA';let ts='TBA';if(tv){const q=tv.split(':'),h=+q[0];ts=(h%12||12)+':'+q[1]+(h<12?' AM':' PM')}
-  [['MATCH ID',iv],['DATE',ds],['TIME',ts]].forEach(([l,v],k)=>{const cx=150+k*210;x.strokeStyle=C;x.lineWidth=2;x.strokeRect(cx-95,705,190,100);x.fillStyle='#fff9';x.font='600 18px '+F;x.textAlign='center';x.fillText(l,cx,738);x.fillStyle='#fff';x.font='800 26px '+F;x.fillText(v,cx,780)})}
- x.textAlign='center';x.fillStyle='#fff9';x.font='600 20px '+F;x.fillText('ENTRY '+S.cfg.fee.toUpperCase()+' · '+S.cfg.groups+' GROUPS',W/2,H-55)}
+async function drawCard(){}
 let last='';
 function applyData(d){Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,d);if(!S.auth)S.auth={users:[]};if(!S.reqs)S.reqs=[];if(!S.cfg.reg)S.cfg.reg={open:true,name:'',bk:'',ng:''};
  L=[...'ABCDEFGH'].slice(0,S.cfg.groups);L.forEach(g=>{if(!S.groups[g])S.groups[g]=[]});if(!L.includes(grp))grp='A'}
 async function loadData(first){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const t=await r.text();if(t===last)return;last=t;if(!first&&(dirty||isAdmin))return;applyData(JSON.parse(t));if(!first)render()}catch(e){}}
 function dl(){$('#cv').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='card.png';document.body.appendChild(a);a.click();a.remove()})}
+(function(){var st=document.createElement('style');st.textContent=`
+.dsg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 12px}
+.dsb{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--sf);border:2px solid var(--ln);border-radius:16px;padding:8px 6px;font-size:13px}
+.dsb.on{border-color:var(--ac);box-shadow:0 0 18px color-mix(in srgb,var(--ac) 55%,transparent)}
+.dsb i{display:block;position:relative;width:100%;aspect-ratio:3/4;border-radius:10px;background:#08110c;border:1px solid var(--ln);overflow:hidden}
+.dsb i::before{content:"";position:absolute;left:25%;right:25%;top:14%;height:7px;border-radius:4px;background:var(--ac)}
+.dsb i::after{content:"";position:absolute;left:36%;right:36%;top:36%;aspect-ratio:1;border-radius:50%;background:#fff}
+.dsb.classic i{background:repeating-linear-gradient(135deg,#08110c 0 6px,#10200f 6px 8px)}
+.dsb.modern i{background:linear-gradient(150deg,#2f6b12,#0a1410 60%,#2f6b12)}
+.dsb.sporty i{background:linear-gradient(160deg,#08110c 45%,#2c5a10 46% 70%,#08110c 71%)}
+.dsb.minimal i{background:#000;border-color:var(--ac)}
+.spc{display:flex;align-items:center;justify-content:space-between;border:2px solid var(--ac);margin-top:20px}
+.spc b{font-size:20px}
+.spb{position:relative;width:62px;height:62px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;font-size:28px;text-decoration:none;box-shadow:0 0 0 8px color-mix(in srgb,var(--ac) 18%,transparent)}
+.spb::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid var(--ac);opacity:.6;animation:ring 2s ease-out infinite}
+@keyframes ring{from{transform:scale(.8);opacity:.7}to{transform:scale(1.35);opacity:0}}
+@media(prefers-reduced-motion:reduce){.spb::after{animation:none}}
+`;document.head.appendChild(st)})();
+var cardD='classic';
+const DS=[['classic','ক্লাসিক'],['modern','মডার্ন'],['sporty','স্পোর্টি'],['minimal','মিনিমাল']];
+const rr=(x,a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)};
+function pickD(k){cardD=k;document.querySelectorAll('.dsb').forEach(b=>b.classList.toggle('on',b.dataset.k===k));drawCard()}
+function shareCard(){$('#cv').toBlob(async b=>{const f=new File([b],'card.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:S.cfg.title});else say('এই ব্রাউজারে শেয়ার হচ্ছে না, ডাউনলোড করে পাঠান')}catch(e){}})}
+const _studio=studio;
+window.studio=function(){const chooser='<h2 style="justify-content:center">ডিজাইন বাছুন</h2><div class="dsg">'+DS.map(([k,l])=>`<button class="dsb ${k}${cardD===k?' on':''}" data-k="${k}" onclick="pickD('${k}')" aria-pressed="${cardD===k}"><i></i><span>${l}</span></button>`).join('')+'</div>';
+ return _studio().replace('<div class="row" style="justify-content:center"><button class="btn" onclick="dl()">⬇️ ডাউনলোড</button></div>',chooser+'<div class="row" style="justify-content:center"><button class="btn" onclick="dl()">⬇️ ডাউনলোড</button><button class="btn g" onclick="shareCard()">↗️ শেয়ার</button></div>')};
+function bgD(x,W,H,C,D){x.fillStyle='#08110c';x.fillRect(0,0,W,H);
+ if(D==='modern'){const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,C+'66');g.addColorStop(.5,'#0a1410');g.addColorStop(1,C+'55');x.fillStyle=g;x.fillRect(0,0,W,H);x.strokeStyle=C;x.lineWidth=3;rr(x,40,40,W-80,H-80,40);x.stroke()}
+ else if(D==='sporty'){x.fillStyle='#070d0a';x.fillRect(0,0,W,H);x.fillStyle=C;x.beginPath();x.moveTo(0,0);x.lineTo(W,0);x.lineTo(W,18);x.lineTo(170,18);x.lineTo(110,70);x.lineTo(0,70);x.fill();
+  x.fillStyle=C+'55';x.beginPath();x.moveTo(0,640);x.lineTo(W,380);x.lineTo(W,570);x.lineTo(0,830);x.closePath();x.fill();
+  x.fillStyle=C+'88';for(let i=0;i<10;i++)for(let j=0;j<7;j++){x.beginPath();x.arc(500+i*18,50+j*18,3,0,7);x.fill()}x.fillStyle=C;x.fillRect(0,H-22,W,22)}
+ else if(D==='minimal'){x.fillStyle='#000';x.fillRect(0,0,W,H);x.strokeStyle=C+'99';x.lineWidth=2;x.strokeRect(46,46,W-92,H-92);x.fillStyle=C;[[46,46],[W-46,46],[46,H-46],[W-46,H-46]].forEach(([a,b])=>x.fillRect(a-8,b-8,16,16))}
+ else{x.strokeStyle=C+'22';x.lineWidth=14;for(let i=-H;i<W;i+=44){x.beginPath();x.moveTo(i,0);x.lineTo(i+H,H);x.stroke()}x.strokeStyle=C;x.lineWidth=4;x.strokeRect(30,30,W-60,H-60)}}
+window.drawCard=async function(){const tk=++ctk,cv=$('#cv');if(!cv)return;const x=cv.getContext('2d'),W=720,H=900,C=cardC,D=cardD,F='"Hind Siliguri",sans-serif',g=$('#cg').value,T=$('#ct').value,st=stand(g),m=S.m[+$('#cm').value];
+ const ids=T==='t'?Array.from({length:S.cfg.per},(_,i)=>st[i]&&st[i].id):[m&&m.a,m&&m.b];
+ const ims=await Promise.all(ids.map(id=>ldI(id?mm(id).ph:null)));if(tk!==ctk)return;
+ bgD(x,W,H,C,D);x.textAlign='center';x.fillStyle='#fff';
+ x.font='800 40px '+F;x.fillText('EFOOTBALL',W/2,110);x.fillStyle=C;x.font='700 22px '+F;x.fillText('TOURNAMENT ZONE  ·  '+S.cfg.title.toUpperCase(),W/2,150);
+ if(T==='t'){x.fillStyle='#fff';x.font='700 26px '+F;x.fillText('GROUP '+g,W/2,225);x.fillStyle=C;x.font='800 100px '+F;x.fillText(g,W/2,330);
+  x.textAlign='left';x.font='700 22px '+F;x.fillStyle=C;x.fillText('TEAM',190,420);x.textAlign='center';['P','W','D','L','PTS'].forEach((t,i)=>x.fillText(t,420+i*55,420));
+  for(let i=0;i<S.cfg.per;i++){const t=st[i],y=490+i*76,n=t?nm(t.id):null;x.fillStyle='#ffffff10';if(D==='modern'){rr(x,60,y-40,600,66,22);x.fill()}else x.fillRect(60,y-40,600,66);
+   x.fillStyle='#fff';x.font='700 26px '+F;x.textAlign='left';x.fillText(i+1,78,y);circ(x,ims[i],ini(n||g),145,y-8,26,C);x.fillStyle='#fff';x.font='700 26px '+F;x.textAlign='left';x.fillText(n||g+(i+1),188,y);
+   if(t){x.textAlign='center';[t.p,t.w,t.d,t.l].forEach((v,k)=>x.fillText(v,420+k*55,y));x.fillStyle=C;x.fillText(t.pts,640,y)}}
+  x.textAlign='center';x.fillStyle='#fff9';x.font='600 20px '+F;x.fillText('TOP 2 QUALIFY FOR THE KNOCKOUT STAGE',W/2,H-90)}
+ else if(m){const fin=m.sa!=null;x.fillStyle='#fff';x.font='800 64px '+F;x.fillText(fin?'FULL TIME':'MATCH UPDATE',W/2,250);
+  x.fillStyle=C;rr(x,W/2-130,276,260,40,D==='classic'||D==='minimal'?4:20);x.fill();x.fillStyle='#0b1a05';x.font='700 24px '+F;x.fillText('GROUP '+m.g,W/2,306);
+  circ(x,ims[0],ini(nm(m.a)),170,470,100,C);circ(x,ims[1],ini(nm(m.b)),550,470,100,C);
+  x.fillStyle='#fff';x.font='800 '+(fin?80:60)+'px '+F;x.fillText(fin?m.sa+' - '+m.sb:'VS',W/2,495);x.font='700 32px '+F;x.fillStyle=C;x.fillText(nm(m.a),170,640);x.fillText(nm(m.b),550,640);
+  const dv=$('#cd').value,tv=$('#ctm').value,iv=$('#ci').value.trim()||'-',ds=dv?new Date(dv+'T00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase():'TBA';let ts='TBA';if(tv){const q=tv.split(':'),h=+q[0];ts=(h%12||12)+':'+q[1]+(h<12?' AM':' PM')}
+  [['MATCH ID',iv],['DATE',ds],['TIME',ts]].forEach(([l,v],k)=>{const cx=150+k*210;x.strokeStyle=C;x.lineWidth=2;x.fillStyle='#ffffff10';
+   if(D==='modern'){rr(x,cx-95,705,190,100,22);x.fill();x.stroke()}else if(D==='sporty'){x.beginPath();x.moveTo(cx-80,705);x.lineTo(cx+95,705);x.lineTo(cx+80,805);x.lineTo(cx-95,805);x.closePath();x.fill();x.stroke()}else x.strokeRect(cx-95,705,190,100);
+   x.fillStyle='#fff9';x.font='600 18px '+F;x.textAlign='center';x.fillText(l,cx,738);x.fillStyle='#fff';x.font='800 26px '+F;x.fillText(v,cx,780)})}
+ x.textAlign='center';x.fillStyle='#fff9';x.font='600 20px '+F;x.fillText('ENTRY '+S.cfg.fee.toUpperCase()+' · '+S.cfg.groups+' GROUPS',W/2,H-(D==='sporty'?40:55))};
+const _adminPg=adminPg;
+window.adminPg=function(){return _adminPg().replace('<h2>⚙️ সেটিং</h2><div class="card">','<h2>⚙️ সেটিং</h2><div class="card"><label>স্পন্সর কল নম্বর</label><input value="'+esc(S.cfg.spn||'')+'" onchange="setC(\'spn\',this.value)">')};
+const _render=render;
+window.render=function(){_render();if(pg==='home'){const el=[...document.querySelectorAll('#root>.card')].find(e=>e.textContent.includes('স্পন্সর করুন'));
+ if(el){const n=(S.cfg.spn||S.cfg.call||'').trim();el.outerHTML='<div class="spc card flo" style="--gl:var(--ac)"><b>স্পন্সর করুন</b>'+(n?'<a class="spb flo" style="--gl:var(--ac)" href="tel:'+esc(n)+'" aria-label="কল করুন">📞</a>':'')+'</div>'}}};
 (async()=>{try{const t=localStorage.getItem('th');if(t)document.documentElement.dataset.theme=t}catch(e){}
  await loadData(true);
  try{const u=sessionStorage.getItem('adm');if(u&&S.auth.users.some(x=>x.u===u))isAdmin=true}catch(e){}
