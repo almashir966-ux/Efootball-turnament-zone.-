@@ -46,7 +46,14 @@
    "ng": ""
   }
  },
- "members": [],
+ "members": [
+  {
+   "id": "mmx1gelr1hqi",
+   "n": "Mahir",
+   "gid": "Mahit",
+   "ph": ""
+  }
+ ],
  "groups": {
   "A": [],
   "B": []
