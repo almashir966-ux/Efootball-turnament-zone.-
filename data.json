@@ -2,7 +2,7 @@
  "cfg": {
   "title": "E Football Tournament 2.1",
   "fee": "20 Taka",
-  "groups": 4,
+  "groups": 2,
   "per": 4,
   "n1": "Efootball turnament zone website coming ",
   "n2": "পরবর্তী টুর্নামেন্টগুলোর আপডেট পেতে যুক্ত থাকুন",
@@ -25,7 +25,7 @@
   "slides": [
    {
     "t": "E Football Tournament 2.1",
-    "s": "এন্ট্রি ফি 20 Taka · 16 দল · 4 গ্রুপ",
+    "s": "এন্ট্রি ফি 20 Taka · 8 দল · 2 গ্রুপ",
     "img": ""
    },
    {
@@ -46,61 +46,10 @@
    "ng": ""
   }
  },
- "members": [
-  {
-   "id": "mmx1gbjuudn7",
-   "n": "Mahir",
-   "gid": "Mahir",
-   "ph": ""
-  },
-  {
-   "id": "mmx1gbsgb321",
-   "n": "Mashir",
-   "gid": "Mashir",
-   "ph": ""
-  },
-  {
-   "id": "mmx1gc1poega",
-   "n": "Farhan",
-   "gid": "Farhan",
-   "ph": ""
-  },
-  {
-   "id": "mmx1gc9njml0",
-   "n": "Farhin",
-   "gid": "Farhin",
-   "ph": ""
-  },
-  {
-   "id": "mmx1gchnt5eb",
-   "n": "Amit",
-   "gid": "Amit",
-   "ph": ""
-  },
-  {
-   "id": "mmx1gcrf13hu",
-   "n": "Sayed",
-   "gid": "Sayed",
-   "ph": ""
-  },
-  {
-   "id": "mmx1gcy9dn4f",
-   "n": "Cc",
-   "gid": "Cc",
-   "ph": ""
-  },
-  {
-   "id": "mmx1gd5mitfs",
-   "n": "Oki",
-   "gid": "Oki",
-   "ph": ""
-  }
- ],
+ "members": [],
  "groups": {
   "A": [],
-  "B": [],
-  "C": [],
-  "D": []
+  "B": []
  },
  "m": [],
  "ko": {},
