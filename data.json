@@ -2,7 +2,7 @@
  "cfg": {
   "title": "E Football Tournament 2.1",
   "fee": "২০ Taka",
-  "groups": 2,
+  "groups": 4,
   "per": 4,
   "n1": "🏆 ETZ ELITE CHAMPIONSHIP – SEASON 01",
   "n2": "Champion 160৳ | Runner-up 80৳",
@@ -27,8 +27,8 @@
   ],
   "slides": [
    {
-    "t": "",
-    "s": "",
+    "t": "E Football Tournament 2.1",
+    "s": "এন্ট্রি ফি ২০ Taka · 16 দল · 4 গ্রুপ",
     "img": "img/mx27pgsbr7ac.jpg",
     "br": "75"
    },
@@ -58,7 +58,9 @@
  "members": [],
  "groups": {
   "A": [],
-  "B": []
+  "B": [],
+  "C": [],
+  "D": []
  },
  "m": [],
  "ko": {},
