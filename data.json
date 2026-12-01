@@ -60,107 +60,312 @@
    "id": "mmx4mla48s6q",
    "n": "Foysal",
    "gid": "Foysal_FC",
-   "ph": "img/mx4ml7d759ol.jpg"
+   "ph": "img/mx4ml7d759ol.jpg",
+   "sel": true
   },
   {
    "id": "mmx4mp8lgxbp",
    "n": "Shihab_king",
    "gid": "Shihab fc",
-   "ph": "img/mx4mp5p73ibv.jpg"
+   "ph": "img/mx4mp5p73ibv.jpg",
+   "sel": true
   },
   {
    "id": "mmx4mqnhq3ko",
    "n": "Mehidy",
    "gid": "Mehidy_FC",
-   "ph": "img/mx4mql441uji.jpg"
+   "ph": "img/mx4mql441uji.jpg",
+   "sel": true
   },
   {
    "id": "mmx4msprvmbv",
    "n": "Shahed",
    "gid": "Shahed_FC",
-   "ph": "img/mx4msnidipcr.jpg"
+   "ph": "img/mx4msnidipcr.jpg",
+   "sel": true
   },
   {
    "id": "mmx4n0iuhxq3",
    "n": "Muzahid Ibn Sayeed",
    "gid": "Muzahid_15",
    "ph": "img/mx4n0smfgeku.jpg",
-   "paid": "bKash"
+   "paid": "bKash",
+   "sel": true
   },
   {
    "id": "mmx4n3je739k",
    "n": "Nadim",
    "gid": "Nadim_FC",
-   "ph": "img/mx4n3h0zkik4.jpg"
+   "ph": "img/mx4n3h0zkik4.jpg",
+   "sel": true
   },
   {
    "id": "mmx4n4dortl3",
    "n": "Al Amin",
    "gid": "Alamin_FC",
-   "ph": "img/mx4n4bgcprie.jpg"
+   "ph": "img/mx4n4bgcprie.jpg",
+   "sel": true
   },
   {
    "id": "mmx4n507mtex",
    "n": "Sajjad",
    "gid": "Sajjad_FC",
-   "ph": "img/mx4n4xwdk4sw.jpg"
+   "ph": "img/mx4n4xwdk4sw.jpg",
+   "sel": true
   },
   {
    "id": "mmx4n5n1935o",
    "n": "Shabab",
    "gid": "Shabab_FC",
-   "ph": "img/mx4n5krqta5v.jpg"
+   "ph": "img/mx4n5krqta5v.jpg",
+   "sel": true
   },
   {
    "id": "mmx4nkfa83ek",
    "n": "Mahin",
    "gid": "Mahin_FC",
-   "ph": "img/mx4nkcssxs4f.jpg"
+   "ph": "img/mx4nkcssxs4f.jpg",
+   "sel": true
   },
   {
    "id": "mmx4nlxodvqo",
    "n": "Musahid",
    "gid": "Misahid_FC",
-   "ph": "img/mx4nlv4s94af.jpg"
+   "ph": "img/mx4nlv4s94af.jpg",
+   "sel": true
   },
   {
    "id": "mmx4no098amk",
    "n": "Musahid 2",
    "gid": "Musahid_FC",
-   "ph": "img/mx4nnxuu0yvy.jpg"
+   "ph": "img/mx4nnxuu0yvy.jpg",
+   "sel": true
   },
   {
    "id": "mmx4npai60kk",
    "n": "Muzahid",
    "gid": "Muzahid_FC",
-   "ph": "img/mx4np80tpbqt.jpg"
+   "ph": "img/mx4np80tpbqt.jpg",
+   "sel": true
   },
   {
    "id": "mmx4nrm584w4",
    "n": "Ayat",
    "gid": "Ayat_FC",
-   "ph": "img/mx4nrjmhfo8z.jpg"
+   "ph": "img/mx4nrjmhfo8z.jpg",
+   "sel": true
   },
   {
    "id": "mmx4nssz89m8",
    "n": "Light Yagami",
    "gid": "Light Yagami_Fac",
-   "ph": "img/mx4nsqdrrwfr.jpg"
+   "ph": "img/mx4nsqdrrwfr.jpg",
+   "sel": true
   },
   {
    "id": "mmx4o5pfouyr",
    "n": "Rifat",
    "gid": "Rifat_FC",
-   "ph": "img/mx4o5mrlnjns.jpg"
+   "ph": "img/mx4o5mrlnjns.jpg",
+   "sel": true
   }
  ],
  "groups": {
-  "A": [],
-  "B": [],
-  "C": [],
-  "D": []
+  "A": [
+   "mmx4o5pfouyr",
+   "mmx4nssz89m8",
+   "mmx4n3je739k",
+   "mmx4nrm584w4"
+  ],
+  "B": [
+   "mmx4n507mtex",
+   "mmx4n4dortl3",
+   "mmx4n0iuhxq3",
+   "mmx4msprvmbv"
+  ],
+  "C": [
+   "mmx4mla48s6q",
+   "mmx4n5n1935o",
+   "mmx4mqnhq3ko",
+   "mmx4no098amk"
+  ],
+  "D": [
+   "mmx4mp8lgxbp",
+   "mmx4nlxodvqo",
+   "mmx4npai60kk",
+   "mmx4nkfa83ek"
+  ]
  },
- "m": [],
+ "m": [
+  {
+   "g": "A",
+   "a": "mmx4o5pfouyr",
+   "b": "mmx4nssz89m8",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmx4o5pfouyr",
+   "b": "mmx4n3je739k",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmx4o5pfouyr",
+   "b": "mmx4nrm584w4",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmx4nssz89m8",
+   "b": "mmx4n3je739k",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmx4nssz89m8",
+   "b": "mmx4nrm584w4",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmx4n3je739k",
+   "b": "mmx4nrm584w4",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmx4n507mtex",
+   "b": "mmx4n4dortl3",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmx4n507mtex",
+   "b": "mmx4n0iuhxq3",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmx4n507mtex",
+   "b": "mmx4msprvmbv",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmx4n4dortl3",
+   "b": "mmx4n0iuhxq3",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmx4n4dortl3",
+   "b": "mmx4msprvmbv",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmx4n0iuhxq3",
+   "b": "mmx4msprvmbv",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmx4mla48s6q",
+   "b": "mmx4n5n1935o",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmx4mla48s6q",
+   "b": "mmx4mqnhq3ko",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmx4mla48s6q",
+   "b": "mmx4no098amk",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmx4n5n1935o",
+   "b": "mmx4mqnhq3ko",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmx4n5n1935o",
+   "b": "mmx4no098amk",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmx4mqnhq3ko",
+   "b": "mmx4no098amk",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmx4mp8lgxbp",
+   "b": "mmx4nlxodvqo",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmx4mp8lgxbp",
+   "b": "mmx4npai60kk",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmx4mp8lgxbp",
+   "b": "mmx4nkfa83ek",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmx4nlxodvqo",
+   "b": "mmx4npai60kk",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmx4nlxodvqo",
+   "b": "mmx4nkfa83ek",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmx4npai60kk",
+   "b": "mmx4nkfa83ek",
+   "sa": null,
+   "sb": null
+  }
+ ],
  "ko": {},
  "auth": {
   "users": [
