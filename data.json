@@ -55,7 +55,14 @@
   "bgFirst": "aurora",
   "bgLast": "aurora"
  },
- "members": [],
+ "members": [
+  {
+   "id": "mmx4mla48s6q",
+   "n": "Foysal",
+   "gid": "Foysal_FC",
+   "ph": "img/mx4ml7d759ol.jpg"
+  }
+ ],
  "groups": {
   "A": [],
   "B": [],
