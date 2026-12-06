@@ -60,7 +60,28 @@
    "title": "Test live",
    "m": "",
    "next": "Upcoming live "
-  }
+  },
+  "lives": [
+   {
+    "id": "lmxbq66zfyw",
+    "on": false,
+    "url": "",
+    "title": "",
+    "m": "",
+    "a": {
+     "n": "",
+     "ph": "",
+     "pid": ""
+    },
+    "b": {
+     "n": "",
+     "ph": "",
+     "pid": ""
+    }
+   }
+  ],
+  "lnext": "Upcoming live ",
+  "fab": false
  },
  "members": [
   {
