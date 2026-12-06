@@ -65,8 +65,8 @@
    {
     "id": "lmxbq66zfyw",
     "on": false,
-    "url": " https://www.twitch.tv/mashir30?sr=a",
-    "title": "Turnament ",
+    "url": "",
+    "title": "",
     "m": "",
     "a": {
      "n": "",
@@ -81,7 +81,7 @@
    }
   ],
   "lnext": "Upcoming live ",
-  "fab": false
+  "fab": true
  },
  "members": [
   {
