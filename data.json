@@ -105,7 +105,7 @@
     "pos": "top"
    },
    "b2": {
-    "on": true,
+    "on": false,
     "code": "<script data-cfasync=\"false\" src=\"https://abscloud.org/1/62a203f330efe43585f2046f1f6de7c5\"></script>",
     "pos": "bottom"
    }
