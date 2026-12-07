@@ -83,7 +83,7 @@
   "lnext": "ETZ Championship Turnament Grand Final Coming soon",
   "fab": true,
   "ads": {
-   "on": false,
+   "on": true,
    "gate": {
     "on": true,
     "sec": 10,
