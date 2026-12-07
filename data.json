@@ -36,7 +36,7 @@
     "t": "",
     "s": "",
     "img": "img/mx2jagoqcg8q.jpg",
-    "br": "85"
+    "br": "70"
    },
    {
     "t": "",
@@ -81,7 +81,35 @@
    }
   ],
   "lnext": "ETZ Championship Turnament Grand Final Coming soon",
-  "fab": true
+  "fab": true,
+  "ads": {
+   "on": false,
+   "gate": {
+    "on": false,
+    "sec": 10,
+    "min": 10,
+    "code": "",
+    "msg": ""
+   },
+   "pop": {
+    "on": false,
+    "code": ""
+   },
+   "sb": {
+    "on": false,
+    "code": ""
+   },
+   "b1": {
+    "on": false,
+    "code": "",
+    "pos": "top"
+   },
+   "b2": {
+    "on": false,
+    "code": "",
+    "pos": "bottom"
+   }
+  }
  },
  "members": [
   {
