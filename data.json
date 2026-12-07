@@ -96,8 +96,8 @@
     "code": ""
    },
    "sb": {
-    "on": false,
-    "code": ""
+    "on": true,
+    "code": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/49643d790cff378d93445338be87925d\"></script>"
    },
    "b1": {
     "on": false,
