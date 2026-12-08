@@ -112,7 +112,15 @@
   },
   "dg": null
  },
- "members": [],
+ "members": [
+  {
+   "id": "mmxez2c5vw80",
+   "n": "Mahir",
+   "gid": "Mahirfc",
+   "ph": "",
+   "paid": "bKash"
+  }
+ ],
  "groups": {
   "A": [],
   "B": [],
@@ -135,14 +143,7 @@
    }
   ]
  },
- "reqs": [
-  {
-   "id": "qmxez25do",
-   "n": "Mahir",
-   "gid": "Mahirfc",
-   "pm": "bKash"
-  }
- ],
+ "reqs": [],
  "hist": [
   {
    "t": "🏆 ETZ ELITE CHAMPIONSHIP – SEASON 02",
