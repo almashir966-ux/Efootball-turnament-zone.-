@@ -3,7 +3,7 @@
   "title": " 0EA × ETZ GRAND CHAMPIONSHIP 1.0 🔥",
   "fee": "40 Taka",
   "groups": 4,
-  "per": 4,
+  "per": 6,
   "n1": "EA × ETZ GRAND CHAMPIONSHIP 1.0 🔥",
   "n2": "Champion ৪০০৳ | Runner-up ১৫০৳ | 3rd place ১১০",
   "wa": "01327233549",
@@ -28,7 +28,7 @@
   "slides": [
    {
     "t": "",
-    "s": "",
+    "s": "এন্ট্রি ফি 40 Taka · 24 জন · 4 গ্রুপ",
     "img": "img/mxezftgo748q.jpg",
     "br": "100"
    },
@@ -116,161 +116,635 @@
     "pos": "bottom"
    }
   },
-  "dg": null
+  "dg": 4,
+  "third": true
  },
  "members": [
   {
    "id": "mmxezxjyev2j",
    "n": "Jj",
    "gid": "Nn",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxezxt35gw7",
    "n": "Nsns",
    "gid": "Nznz",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxezyjuoj8z",
    "n": "Ahjs",
    "gid": "Bsns",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxezyqivrby",
    "n": "Zbbz",
    "gid": "Snsn",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxezyzh49fa",
    "n": "Zbzn",
    "gid": "Xhsn",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxezz6bc0ad",
    "n": "Znzn",
    "gid": "Xhxj",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxezzcj0ntu",
    "n": "Zz z",
    "gid": "G v",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxezzjsj5s1",
    "n": "Zbz z",
    "gid": "Tagsg",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxezzqiazbb",
    "n": "Z. znjsj",
    "gid": "Shd",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxezzwn6cce",
    "n": "Zbxbbz",
    "gid": "Xhxbbx",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxf007c90mb",
    "n": "Zbzb",
    "gid": "Zhzb",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxf00d1i91u",
    "n": "Zbzb",
    "gid": "Zbzb",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxf00ivvdm8",
    "n": "Zbxb",
    "gid": "Vccbdbs",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxf00oeomm1",
    "n": "Eyye",
    "gid": "Sbd",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxf00udz528",
    "n": "Znzn",
    "gid": "Absb",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxf00zx2quf",
    "n": "Z z",
    "gid": "Absb",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxf0166hhy4",
    "n": "nanan",
    "gid": "Shsh",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxf01crkavr",
    "n": "ajjaja",
    "gid": "Dush",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxf01jonlty",
    "n": "Qjqjj",
    "gid": "Shsh",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxf01p6go35",
    "n": "Nan",
    "gid": "Anan",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxf01uubqir",
    "n": "Anan",
    "gid": "Shbs",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxf021bft1q",
    "n": "Snsns",
    "gid": "Qfqf",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxf026iwdu7",
    "n": "Anna",
    "gid": "Sbbs",
-   "ph": ""
+   "ph": "",
+   "sel": true
   },
   {
    "id": "mmxf02bnvhhr",
    "n": "Anna",
    "gid": "Dggd",
-   "ph": ""
+   "ph": "",
+   "sel": true
   }
  ],
  "groups": {
-  "A": [],
-  "B": [],
-  "C": [],
-  "D": []
+  "A": [
+   "mmxf00ivvdm8",
+   "mmxf00oeomm1",
+   "mmxf02bnvhhr",
+   "mmxezxjyev2j",
+   "mmxezzcj0ntu",
+   "mmxf01p6go35"
+  ],
+  "B": [
+   "mmxf01uubqir",
+   "mmxf01jonlty",
+   "mmxezyzh49fa",
+   "mmxf021bft1q",
+   "mmxezz6bc0ad",
+   "mmxf00udz528"
+  ],
+  "C": [
+   "mmxf007c90mb",
+   "mmxf026iwdu7",
+   "mmxezzqiazbb",
+   "mmxf00zx2quf",
+   "mmxezxt35gw7",
+   "mmxf0166hhy4"
+  ],
+  "D": [
+   "mmxezzwn6cce",
+   "mmxezzjsj5s1",
+   "mmxezyqivrby",
+   "mmxf01crkavr",
+   "mmxf00d1i91u",
+   "mmxezyjuoj8z"
+  ]
  },
- "m": [],
+ "m": [
+  {
+   "g": "A",
+   "a": "mmxf00ivvdm8",
+   "b": "mmxf00oeomm1",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmxf00ivvdm8",
+   "b": "mmxf02bnvhhr",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmxf00ivvdm8",
+   "b": "mmxezxjyev2j",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmxf00ivvdm8",
+   "b": "mmxezzcj0ntu",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmxf00ivvdm8",
+   "b": "mmxf01p6go35",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmxf00oeomm1",
+   "b": "mmxf02bnvhhr",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmxf00oeomm1",
+   "b": "mmxezxjyev2j",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmxf00oeomm1",
+   "b": "mmxezzcj0ntu",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmxf00oeomm1",
+   "b": "mmxf01p6go35",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmxf02bnvhhr",
+   "b": "mmxezxjyev2j",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmxf02bnvhhr",
+   "b": "mmxezzcj0ntu",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmxf02bnvhhr",
+   "b": "mmxf01p6go35",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmxezxjyev2j",
+   "b": "mmxezzcj0ntu",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmxezxjyev2j",
+   "b": "mmxf01p6go35",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "A",
+   "a": "mmxezzcj0ntu",
+   "b": "mmxf01p6go35",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmxf01uubqir",
+   "b": "mmxf01jonlty",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmxf01uubqir",
+   "b": "mmxezyzh49fa",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmxf01uubqir",
+   "b": "mmxf021bft1q",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmxf01uubqir",
+   "b": "mmxezz6bc0ad",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmxf01uubqir",
+   "b": "mmxf00udz528",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmxf01jonlty",
+   "b": "mmxezyzh49fa",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmxf01jonlty",
+   "b": "mmxf021bft1q",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmxf01jonlty",
+   "b": "mmxezz6bc0ad",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmxf01jonlty",
+   "b": "mmxf00udz528",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmxezyzh49fa",
+   "b": "mmxf021bft1q",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmxezyzh49fa",
+   "b": "mmxezz6bc0ad",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmxezyzh49fa",
+   "b": "mmxf00udz528",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmxf021bft1q",
+   "b": "mmxezz6bc0ad",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmxf021bft1q",
+   "b": "mmxf00udz528",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "B",
+   "a": "mmxezz6bc0ad",
+   "b": "mmxf00udz528",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmxf007c90mb",
+   "b": "mmxf026iwdu7",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmxf007c90mb",
+   "b": "mmxezzqiazbb",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmxf007c90mb",
+   "b": "mmxf00zx2quf",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmxf007c90mb",
+   "b": "mmxezxt35gw7",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmxf007c90mb",
+   "b": "mmxf0166hhy4",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmxf026iwdu7",
+   "b": "mmxezzqiazbb",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmxf026iwdu7",
+   "b": "mmxf00zx2quf",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmxf026iwdu7",
+   "b": "mmxezxt35gw7",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmxf026iwdu7",
+   "b": "mmxf0166hhy4",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmxezzqiazbb",
+   "b": "mmxf00zx2quf",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmxezzqiazbb",
+   "b": "mmxezxt35gw7",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmxezzqiazbb",
+   "b": "mmxf0166hhy4",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmxf00zx2quf",
+   "b": "mmxezxt35gw7",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmxf00zx2quf",
+   "b": "mmxf0166hhy4",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "C",
+   "a": "mmxezxt35gw7",
+   "b": "mmxf0166hhy4",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmxezzwn6cce",
+   "b": "mmxezzjsj5s1",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmxezzwn6cce",
+   "b": "mmxezyqivrby",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmxezzwn6cce",
+   "b": "mmxf01crkavr",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmxezzwn6cce",
+   "b": "mmxf00d1i91u",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmxezzwn6cce",
+   "b": "mmxezyjuoj8z",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmxezzjsj5s1",
+   "b": "mmxezyqivrby",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmxezzjsj5s1",
+   "b": "mmxf01crkavr",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmxezzjsj5s1",
+   "b": "mmxf00d1i91u",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmxezzjsj5s1",
+   "b": "mmxezyjuoj8z",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmxezyqivrby",
+   "b": "mmxf01crkavr",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmxezyqivrby",
+   "b": "mmxf00d1i91u",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmxezyqivrby",
+   "b": "mmxezyjuoj8z",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmxf01crkavr",
+   "b": "mmxf00d1i91u",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmxf01crkavr",
+   "b": "mmxezyjuoj8z",
+   "sa": null,
+   "sb": null
+  },
+  {
+   "g": "D",
+   "a": "mmxf00d1i91u",
+   "b": "mmxezyjuoj8z",
+   "sa": null,
+   "sb": null
+  }
+ ],
  "ko": {},
  "auth": {
   "users": [
