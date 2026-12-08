@@ -67,25 +67,7 @@
    "m": "",
    "next": "Upcoming live "
   },
-  "lives": [
-   {
-    "id": "lmxbq66zfyw",
-    "on": false,
-    "url": "https://www.twitch.tv/lmamporosh?sr=a",
-    "title": "ETZ Championship Turnament Grand Final ",
-    "m": "",
-    "a": {
-     "n": "Nadim",
-     "ph": "img/mx4n3h0zkik4.jpg",
-     "pid": "mmx4n3je739k"
-    },
-    "b": {
-     "n": "Light Yagami",
-     "ph": "",
-     "pid": "mmx4nssz89m8"
-    }
-   }
-  ],
+  "lives": [],
   "lnext": "ETZ Championship Turnament Grand Final Coming soon",
   "fab": true,
   "ads": {
