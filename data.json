@@ -135,7 +135,14 @@
    }
   ]
  },
- "reqs": [],
+ "reqs": [
+  {
+   "id": "qmxez25do",
+   "n": "Mahir",
+   "gid": "Mahirfc",
+   "pm": "bKash"
+  }
+ ],
  "hist": [
   {
    "t": "🏆 ETZ ELITE CHAMPIONSHIP – SEASON 02",
