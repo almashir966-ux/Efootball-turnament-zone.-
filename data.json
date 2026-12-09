@@ -107,7 +107,7 @@
   "dg": null,
   "third": true,
   "sx": {
-   "style": "neon",
+   "style": "hex",
    "color": "lime",
    "items": [
     {
@@ -168,7 +168,7 @@
    "id": "mmxfrzmciqic",
    "n": "Bayzid",
    "gid": "BYZID_BRO",
-   "ph": "img/mxfwfso4r9y3.jpg",
+   "ph": "",
    "paid": "bKash"
   },
   {
