@@ -176,6 +176,13 @@
    "n": "Sharian Shadik",
    "gid": "SR.....10",
    "ph": "img/mxg00b28rxc6.jpg"
+  },
+  {
+   "id": "mmxg3pf7x9iv",
+   "n": "Shuvro",
+   "gid": "GBB_MBB",
+   "ph": "",
+   "paid": "Nagad"
   }
  ],
  "groups": {
@@ -200,14 +207,7 @@
    }
   ]
  },
- "reqs": [
-  {
-   "id": "qmxg3o3ac",
-   "n": "Shuvro",
-   "gid": "GBB_MBB",
-   "pm": "Nagad"
-  }
- ],
+ "reqs": [],
  "hist": [
   {
    "t": " 0EA × ETZ GRAND CHAMPIONSHIP 1.0 🔥",
