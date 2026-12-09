@@ -99,7 +99,48 @@
    }
   },
   "dg": null,
-  "third": true
+  "third": true,
+  "sx": {
+   "style": "neon",
+   "color": "lime",
+   "items": [
+    {
+     "k": "fee",
+     "on": true,
+     "icon": "💰",
+     "label": "এন্ট্রি ফি",
+     "val": ""
+    },
+    {
+     "k": "pl",
+     "on": true,
+     "icon": "👥",
+     "label": "প্লেয়ার",
+     "val": ""
+    },
+    {
+     "k": "gr",
+     "on": true,
+     "icon": "🏟️",
+     "label": "গ্রুপ",
+     "val": ""
+    },
+    {
+     "k": "x1",
+     "on": false,
+     "icon": "🏆",
+     "label": "প্রাইজ পুল",
+     "val": ""
+    },
+    {
+     "k": "x2",
+     "on": false,
+     "icon": "📅",
+     "label": "শুরুর তারিখ",
+     "val": ""
+    }
+   ]
+  }
  },
  "members": [
   {
