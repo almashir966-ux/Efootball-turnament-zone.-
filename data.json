@@ -163,6 +163,13 @@
    "gid": "ASAA-798-774-591",
    "ph": "img/mxfrttjs1dgl.jpg",
    "paid": "bKash"
+  },
+  {
+   "id": "mmxfrzmciqic",
+   "n": "Bayzid",
+   "gid": "BYZID_BRO",
+   "ph": "",
+   "paid": "bKash"
   }
  ],
  "groups": {
@@ -187,14 +194,7 @@
    }
   ]
  },
- "reqs": [
-  {
-   "id": "qmxfrzgbe",
-   "n": "Bayzid",
-   "gid": "BYZID_BRO",
-   "pm": "bKash"
-  }
- ],
+ "reqs": [],
  "hist": [
   {
    "t": " 0EA × ETZ GRAND CHAMPIONSHIP 1.0 🔥",
