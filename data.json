@@ -159,7 +159,15 @@
    3
   ]
  },
- "members": [],
+ "members": [
+  {
+   "id": "mmxhcqgt7xs9",
+   "n": "Shuvro",
+   "gid": "GBB_MBB",
+   "ph": "",
+   "paid": "Nagad"
+  }
+ ],
  "groups": {
   "A": [],
   "B": [],
@@ -187,12 +195,6 @@
   ]
  },
  "reqs": [
-  {
-   "id": "qmxhcma75",
-   "n": "Shuvro",
-   "gid": "GBB_MBB",
-   "pm": "Nagad"
-  },
   {
    "id": "qmxhcmqzh",
    "n": "Bayzid",
