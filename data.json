@@ -221,7 +221,14 @@
    }
   ]
  },
- "reqs": [],
+ "reqs": [
+  {
+   "id": "qmxhitwt6",
+   "n": "MD YASIR ARAFAT TULON",
+   "gid": "ASKD-855-026-927",
+   "pm": "bKash"
+  }
+ ],
  "hist": [
   {
    "t": " 0EA × ETZ GRAND CHAMPIONSHIP 1.0 🔥",
