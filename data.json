@@ -108,7 +108,7 @@
   "third": true,
   "sx": {
    "style": "hex",
-   "color": "lime",
+   "color": "red",
    "items": [
     {
      "k": "fee",
