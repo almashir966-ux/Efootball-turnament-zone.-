@@ -173,6 +173,13 @@
    "gid": "BYZID_BRO",
    "ph": "",
    "paid": "bKash"
+  },
+  {
+   "id": "mmxhcqqzq7i4",
+   "n": "Light Yagami",
+   "gid": "ASAA-798-774-591",
+   "ph": "",
+   "paid": "bKash"
   }
  ],
  "groups": {
@@ -202,12 +209,6 @@
   ]
  },
  "reqs": [
-  {
-   "id": "qmxhcn4jj",
-   "n": "Light Yagami",
-   "gid": "ASAA-798-774-591",
-   "pm": "bKash"
-  },
   {
    "id": "qmxhcnpwj",
    "n": "MAHI",
