@@ -193,6 +193,13 @@
    "n": "Sharin shadik",
    "gid": "SR_10",
    "ph": "img/mxhcs9p2qgo1.jpg"
+  },
+  {
+   "id": "mmxhiu1xkwje",
+   "n": "MD YASIR ARAFAT TULON",
+   "gid": "ASKD-855-026-927",
+   "ph": "",
+   "paid": "bKash"
   }
  ],
  "groups": {
@@ -221,14 +228,7 @@
    }
   ]
  },
- "reqs": [
-  {
-   "id": "qmxhitwt6",
-   "n": "MD YASIR ARAFAT TULON",
-   "gid": "ASKD-855-026-927",
-   "pm": "bKash"
-  }
- ],
+ "reqs": [],
  "hist": [
   {
    "t": " 0EA × ETZ GRAND CHAMPIONSHIP 1.0 🔥",
