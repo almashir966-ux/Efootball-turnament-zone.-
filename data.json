@@ -166,6 +166,13 @@
    "gid": "GBB_MBB",
    "ph": "",
    "paid": "Nagad"
+  },
+  {
+   "id": "mmxhcqm7ppaa",
+   "n": "Bayzid",
+   "gid": "BYZID_BRO",
+   "ph": "",
+   "paid": "bKash"
   }
  ],
  "groups": {
@@ -195,12 +202,6 @@
   ]
  },
  "reqs": [
-  {
-   "id": "qmxhcmqzh",
-   "n": "Bayzid",
-   "gid": "BYZID_BRO",
-   "pm": "bKash"
-  },
   {
    "id": "qmxhcn4jj",
    "n": "Light Yagami",
