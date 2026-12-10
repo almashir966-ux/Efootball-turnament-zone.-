@@ -2,8 +2,8 @@
  "cfg": {
   "title": "0EA × ETZ GRAND CHAMPIONSHIP 1.0 🔥",
   "fee": "40 Taka",
-  "groups": 4,
-  "per": 4,
+  "groups": 8,
+  "per": 3,
   "n1": "EA × ETZ GRAND CHAMPIONSHIP 1.0 🔥",
   "n2": "Champion ৪০০৳ | Runner-up ১৫০৳ | 3rd place ১১০",
   "wa": "01327233549",
@@ -33,8 +33,8 @@
   ],
   "slides": [
    {
-    "t": "",
-    "s": "",
+    "t": "0EA × ETZ GRAND CHAMPIONSHIP 1.0 🔥",
+    "s": "এন্ট্রি ফি 40 Taka · 24 জন · 8 গ্রুপ",
     "img": "img/mxezftgo748q.jpg",
     "br": "100"
    },
@@ -104,7 +104,7 @@
     "pos": "bottom"
    }
   },
-  "dg": 4,
+  "dg": null,
   "third": true,
   "sx": {
    "style": "hex",
@@ -147,49 +147,28 @@
     }
    ]
   },
-  "cap": 24
+  "cap": 24,
+  "gs": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ]
  },
- "members": [
-  {
-   "id": "mmxf42fqdyq2",
-   "n": "MAHI",
-   "gid": "ASFZ-962-534-311",
-   "ph": "img/mxfrpqm4o1kx.jpg",
-   "paid": "bKash"
-  },
-  {
-   "id": "mmxfrpje5r3l",
-   "n": "Light Yagami",
-   "gid": "ASAA-798-774-591",
-   "ph": "img/mxfrttjs1dgl.jpg",
-   "paid": "bKash"
-  },
-  {
-   "id": "mmxfrzmciqic",
-   "n": "Bayzid",
-   "gid": "BYZID_BRO",
-   "ph": "img/mxg00pkp48uv.jpg",
-   "paid": "bKash"
-  },
-  {
-   "id": "mmxfwa9gpk3r",
-   "n": "Sharian Shadik",
-   "gid": "SR.....10",
-   "ph": "img/mxg00b28rxc6.jpg"
-  },
-  {
-   "id": "mmxg3pf7x9iv",
-   "n": "Shuvro",
-   "gid": "GBB_MBB",
-   "ph": "",
-   "paid": "Nagad"
-  }
- ],
+ "members": [],
  "groups": {
   "A": [],
   "B": [],
   "C": [],
-  "D": []
+  "D": [],
+  "E": [],
+  "F": [],
+  "G": [],
+  "H": []
  },
  "m": [],
  "ko": {},
