@@ -5,36 +5,45 @@ function rrect(x,a,b,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);
 function fit(x,t,max,size,wt){var s=size;x.font=wt+' '+s+'px '+F;while(x.measureText(t).width>max&&s>12){s-=1;x.font=wt+' '+s+'px '+F}}
 function tn(t){return t.id?nm(t.id):t.l}
 function tc(){var s=0;L.forEach(function(g){s+=(S.groups[g]||[]).length});return s||S.cfg.groups*S.cfg.per}
-function autoG(n){return n<=10?2:n<=20?4:8}
+function autoG(n){return n<=8?2:n<=16?4:8}
 function split(n,G){var b=Math.floor(n/G),r=n%G,o=[];for(var i=0;i<G;i++)o.push(b+(i<r?1:0));return o}
+function fxApply(){if(S.m.length)return;var c=S.cfg,N=+c.cap||S.members.filter(function(m){return m.sel}).length;if(N<4)return;var G=c.dg||autoG(N);c.groups=G;L=LET.slice(0,G);S.groups={};L.forEach(function(g){S.groups[g]=[]});c.gs=split(N,G);c.per=Math.max.apply(null,c.gs);
+ if(c.slides&&c.slides[0])c.slides[0]=Object.assign({},c.slides[0],{s:'এন্ট্রি ফি '+c.fee+' · '+N+' জন · '+G+' গ্রুপ'});if(L.indexOf(grp)<0)grp='A'}
+window.fxCap=function(v){v=Math.min(42,Math.max(0,+v||0));S.cfg.cap=v;fxApply();mk()};
+window.fxDG=function(v){S.cfg.dg=v?+v:null;fxApply();mk()};
+function capOpts(){var o='',cur=+S.cfg.cap||16;for(var i=4;i<=42;i++)o+='<option value="'+i+'"'+(i===cur?' selected':'')+'>'+i+' জন</option>';return o}
 var st=document.createElement('style');st.textContent='.rgs{text-align:left;margin:10px 0;padding-left:20px}.rgs li{margin:6px 0;color:var(--mu)}.rgs li.dn{color:#22c55e;font-weight:700}';document.head.appendChild(st);
 /* ---------- যত জন ইচ্ছা প্লেয়ার ---------- */
-window.selAll=function(v){S.members.forEach(function(m){m.sel=v});mk()};
-window.draw=function(){var a=S.members.filter(function(m){return m.sel}).map(function(m){return m.id}),G=S.cfg.dg||autoG(a.length);
+window.selAll=function(v){var cap=+S.cfg.cap||0;S.members.forEach(function(m,i){m.sel=v&&(!cap||i<cap)});mk()};
+window.draw=function(){var a=S.members.filter(function(m){return m.sel}).map(function(m){return m.id}),G=S.cfg.dg||(+S.cfg.cap?autoG(+S.cfg.cap):autoG(a.length));
+ var cap=+S.cfg.cap||0;if(cap&&a.length>cap)return say('সীমা '+cap+' জন, কিন্তু '+a.length+' জন নির্বাচিত। সীমা বাড়ান বা প্লেয়ার কমান');
  if(a.length<2*G)return say('গ্রুপ সংখ্যা '+G+' হলে কমপক্ষে '+(2*G)+' জন প্লেয়ার নির্বাচন করুন');
  var go=function(){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
   var c=S.cfg;c.groups=G;L=LET.slice(0,G);S.groups={};L.forEach(function(g){S.groups[g]=[]});S.m=[];S.ko={};
   a.forEach(function(id,i){S.groups[L[i%G]].push(id)});
-  c.per=Math.max.apply(null,L.map(function(g){return S.groups[g].length}));
+  c.per=Math.max.apply(null,L.map(function(g){return S.groups[g].length}));c.gs=L.map(function(g){return S.groups[g].length});
   L.forEach(function(g){var t=S.groups[g];for(var i=0;i<t.length;i++)for(var j=i+1;j<t.length;j++)S.m.push({g:g,a:t[i],b:t[j],sa:null,sb:null})});
   if(c.slides&&c.slides[0])c.slides[0]=Object.assign({},c.slides[0],{s:'এন্ট্রি ফি '+c.fee+' · '+a.length+' জন · '+G+' গ্রুপ'});
   grp='A';dirty=true;playDraw()};
  S.m.length?ask('আগের ড্র ও ফলাফল মুছে যাবে। আবার ড্র করবেন?',go):go()};
 window.newT=function(){ask('নতুন টুর্নামেন্ট তৈরি করলে বর্তমান প্লেয়ার, গ্রুপ ও ফলাফল মুছে যাবে। চালিয়ে যাবেন?',function(){var R=rounds(),f=R[R.length-1].ms[0],cw=f.w!=null?nm(f.t[f.w].id):null;
  if(S.m.length)(S.hist=S.hist||[]).unshift({t:S.cfg.title,c:cw});
- var c=S.cfg;c.title=$('#tn').value.trim()||c.title;c.fee=$('#tf').value.trim()||c.fee;c.groups=4;c.per=4;c.dg=null;
- S.members=[];S.groups={};S.m=[];S.ko={};L=LET.slice(0,4);L.forEach(function(g){S.groups[g]=[]});grp='A';
- if(c.slides&&c.slides[0])c.slides[0]=Object.assign({},c.slides[0],{t:c.title,s:'এন্ট্রি ফি '+c.fee});mk()})};
-window.drawPg=function(){var sel=S.members.filter(function(m){return m.sel}),n=sel.length,G=S.cfg.dg||autoG(n);
+ var c=S.cfg;c.title=$('#tn').value.trim()||c.title;c.fee=$('#tf').value.trim()||c.fee;c.dg=null;var cp=$('#tcap');c.cap=Math.min(42,Math.max(4,cp?(+cp.value||16):16));
+ S.members=[];S.groups={};S.m=[];S.ko={};grp='A';
+ if(c.slides&&c.slides[0])c.slides[0]=Object.assign({},c.slides[0],{t:c.title});fxApply();mk()})};
+window.drawPg=function(){var sel=S.members.filter(function(m){return m.sel}),n=sel.length,cap=+S.cfg.cap||0,G=S.cfg.dg||autoG(n),ST={2:'সেমি ফাইনাল',4:'কোয়ার্টার ফাইনাল',8:'রাউন্ড ১৬'};
  var list=S.members.map(function(m){return '<div class="mi sel'+(m.sel?' on':'')+'" onclick="tog(\''+m.id+'\')" onkeydown="if(event.key===\'Enter\')tog(\''+m.id+'\')" role="checkbox" aria-checked="'+!!m.sel+'" tabindex="0">'+av(m.n,m.ph,'lg')+'<div><b>'+esc(m.n)+'</b><br><small>🎮 '+esc(m.gid||'-')+'</small></div><span class="ck">'+(m.sel?'✓':'')+'</span><button class="x" onclick="event.stopPropagation();delM(\''+m.id+'\')" aria-label="মুছুন">✕</button></div>'}).join('')||'<p class="q">কোনো এন্ট্রি নেই। এডমিন পেজ থেকে প্লেয়ার যোগ করুন।</p>';
  var res=L.map(function(g){return '<div class="card"><b class="gt">গ্রুপ '+g+'</b>'+((S.groups[g]||[]).map(function(id){return '<div class="mi" style="margin-top:6px">'+av(nm(id),mm(id).ph)+'<b>'+esc(nm(id))+'</b></div>'}).join('')||'<p class="q">ড্র বাকি</p>')+'</div>'}).join('');
- return '<h2>🎲 ড্র</h2><div class="card"><p>নির্বাচিত প্লেয়ার: <b>'+n+'</b> / '+S.members.length+' এন্ট্রি</p><label>গ্রুপ সংখ্যা</label><select onchange="setC(\'dg\',+this.value)">'+[2,4,8].map(function(g){return '<option value="'+g+'"'+(g===G?' selected':'')+'>'+g+' গ্রুপ'+(n?' ('+split(n,g).join(', ')+' জন)':'')+'</option>'}).join('')+'</select>'
+ return '<h2>🎲 ড্র</h2><div class="card"><p>নির্বাচিত প্লেয়ার: <b>'+n+'</b>'+(cap?' / সীমা '+cap:'')+' · এন্ট্রি '+S.members.length+'</p>'
+  +'<label>কত জনের টুর্নামেন্ট (৪ থেকে ৪২)</label><input type="number" min="4" max="42" value="'+(cap||'')+'" onchange="fxCap(this.value)">'
+  +'<label>গ্রুপ সংখ্যা (নকআউট কোথা থেকে শুরু হবে)</label><select onchange="fxDG(this.value)"><option value="">অটো — প্রস্তাবিত '+autoG(n)+' গ্রুপ</option>'+[2,4,8].map(function(g){return '<option value="'+g+'"'+(S.cfg.dg===g?' selected':'')+'>'+g+' গ্রুপ → '+ST[g]+' থেকে'+(n?' ('+split(n,g).join(', ')+' জন)':'')+'</option>'}).join('')+'</select>'
   +'<label><input type="checkbox" style="width:auto" '+(S.cfg.third?'checked':'')+' onchange="setC(\'third\',this.checked)"> ৩য় স্থান নির্ধারণী ম্যাচ রাখো</label>'
-  +'<div class="row"><button class="btn g" onclick="selAll(true)">সব নির্বাচন</button><button class="btn g" onclick="selAll(false)">বাতিল</button><button class="btn" onclick="draw()">🎲 ড্র শুরু করুন</button></div><p class="hint">যত জন ইচ্ছা প্লেয়ার টিক দিন (কমপক্ষে '+(2*G)+' জন)। প্রতি গ্রুপ থেকে সেরা ২ জন নকআউটে যাবে: গ্রুপ বিজয়ী বনাম বিজয়ী, রানার-আপ বনাম রানার-আপ।</p></div><h2>এন্ট্রি করা প্লেয়ার</h2><div class="ml">'+list+'</div><h2>ড্রের ফল</h2>'+res};
+  +'<label><input type="checkbox" style="width:auto" '+(S.cfg.capClose?'checked':'')+' onchange="setC(\'capClose\',this.checked)"> সিট পূর্ণ হলে রেজিস্ট্রেশন বন্ধ</label>'
+  +'<div class="row"><button class="btn g" onclick="selAll(true)">সব নির্বাচন</button><button class="btn g" onclick="selAll(false)">বাতিল</button><button class="btn" onclick="draw()">🎲 ড্র শুরু করুন</button></div><p class="hint">যত জন ইচ্ছা প্লেয়ার টিক দিন (কমপক্ষে '+(2*G)+' জন)। ১৬ জন পর্যন্ত রাউন্ড ১৬ লাগে না (৪ গ্রুপ → কোয়ার্টার থেকে)। ১৬ জনের বেশি হলে ৮ গ্রুপ বাছলে রাউন্ড ১৬ থেকে নকআউট শুরু। প্রতি গ্রুপ থেকে সেরা ২ জন যায়: গ্রুপ বিজয়ী বনাম বিজয়ী, রানার-আপ বনাম রানার-আপ।</p></div><h2>এন্ট্রি করা প্লেয়ার</h2><div class="ml">'+list+'</div><h2>ড্রের ফল</h2>'+res};
 var _gt=window.grpTable;
-window.grpTable=function(g){var old=S.cfg.per,n=(S.groups[g]||[]).length;if(n>0)S.cfg.per=n;try{return _gt(g)}finally{S.cfg.per=old}};
+window.grpTable=function(g){var old=S.cfg.per,n=(S.groups[g]||[]).length||((S.cfg.gs||[])[L.indexOf(g)])||0;if(n>0)S.cfg.per=n;try{return _gt(g)}finally{S.cfg.per=old}};
 var _ad=window.adminPg;
-window.adminPg=function(){return _ad().replace(/<label>মোট দল<\/label><select id="tg">[\s\S]*?<\/select>/,'<p class="hint">খেলোয়াড়ের সংখ্যা ও গ্রুপ সংখ্যা ড্র পেজে ঠিক করা হয়, যত জন ইচ্ছা নেওয়া যায়।</p>')};
+window.adminPg=function(){return _ad().replace(/<label>মোট দল<\/label><select id="tg">[\s\S]*?<\/select>/,function(){return '<label>কত জনের টুর্নামেন্ট (৪ থেকে ৪২)</label><select id="tcap">'+capOpts()+'</select><p class="hint">৪–৮ জন → ২ গ্রুপ (সেমি ফাইনাল থেকে) · ৯–১৬ জন → ৪ গ্রুপ (কোয়ার্টার থেকে) · ১৭–৪২ জন → ৮ গ্রুপ (রাউন্ড ১৬ থেকে)। হোম পেজের চার্ট এই সংখ্যা অনুযায়ী নিজে সাজবে। ড্র পেজে গ্রুপ সংখ্যা বদলানো যায়।</p>'})};
 /* ---------- ৩য় স্থান ম্যাচ ---------- */
 var _rd=window.rounds;
 window.rounds=function(){var R=_rd();if(S.cfg.third&&R.length>=2){var t=R[R.length-2].ms.map(function(m){return m.w!=null?m.t[1-m.w]:{id:null,l:'পরাজিত'}});
@@ -42,6 +51,10 @@ window.rounds=function(){var R=_rd();if(S.cfg.third&&R.length>=2){var t=R[R.leng
 var _b=window.bracket;
 window.bracket=function(e){var h=_b(e),R=rounds();if(!R.third)return h;var M='<div class="vr"><h3>চ্যাম্পিয়ন</h3>';
  return h.replace(M,'<div class="vr"><h3>৩য় স্থান নির্ধারণী</h3><div class="vg one">'+bcard(R.third,e)+'</div></div>'+M)};
+var _rc=window.regCard;
+window.regCard=function(){var h=_rc(),c=+S.cfg.cap||0;if(!c||!S.cfg.reg||!S.cfg.reg.open)return h;var j=S.members.length,B='<div class="row" style="justify-content:center"><button class="btn flo" onclick="openReg()">📝 রেজিস্ট্রেশন করুন</button></div>';
+ if(S.cfg.capClose&&j>=c)return h.replace(B,'<p style="color:var(--bad);font-weight:700;text-align:center">সিট পূর্ণ ('+j+'/'+c+'), রেজিস্ট্রেশন বন্ধ</p>');
+ return h.replace(B,'<p class="hint" style="text-align:center">সিট: <b>'+j+'/'+c+'</b>'+(j>=c?' · পূর্ণ':'')+'</p>'+B)};
 /* ---------- ফটোকার্ড ---------- */
 function diamond(x,a,b,s,c){x.fillStyle=c;x.beginPath();x.moveTo(a,b-s);x.lineTo(a+s,b);x.lineTo(a,b+s);x.lineTo(a-s,b);x.closePath();x.fill()}
 function bgB(x,W,H){x.fillStyle='#120a04';x.fillRect(0,0,W,H);var g=x.createRadialGradient(W/2,H*.42,10,W/2,H*.42,W*.85);g.addColorStop(0,BRZ+'55');g.addColorStop(1,'#120a0400');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -80,7 +93,7 @@ async function fxCard(T){var tk=++ctk,cv=$('#cv');if(!cv)return;var x=cv.getCont
 var _dc=window.drawCard;
 window.drawCard=async function(){var T=($('#ct')||{}).value;
  if(T==='m'||T==='p3'||T==='b')return fxCard(T);
- if(T==='t'||T==='q'){var g=$('#cg').value,old=S.cfg.per,n=(S.groups[g]||[]).length;if(n>0)S.cfg.per=n;try{await _dc()}finally{S.cfg.per=old}fxPill();return}
+ if(T==='t'||T==='q'){var g=$('#cg').value,old=S.cfg.per,n=(S.groups[g]||[]).length||((S.cfg.gs||[])[L.indexOf(g)])||0;if(n>0)S.cfg.per=n;try{await _dc()}finally{S.cfg.per=old}fxPill();return}
  return _dc()};
 var _st=window.studio;
 window.studio=function(){return _st().replace(/(<select id="ct"[^>]*>[\s\S]*?)(<\/select>)/,'$1<option value="p3">৩য় স্থান ম্যাচ</option><option value="b">৩য় স্থান বিজয়ী (ব্রোঞ্জ)</option>$2')};
